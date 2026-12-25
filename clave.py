@@ -18,7 +18,7 @@ AQUI = pathlib.Path(__file__).parent
 
 
 def del_archivo():
-    """Plan B, si la ventana no funciona: un archivo .env con GARMIN_API_KEY=..."""
+    """La otra opción: la clave escrita en el archivo .env. Si está vacío, se usa la ventana."""
     for nombre in (".env", ".env.txt"):  # el Bloc de notas a veces añade .txt
         archivo = AQUI / nombre
         if archivo.exists():
@@ -64,7 +64,7 @@ def pregunta(aviso=""):
             ctypes.windll.shcore.SetProcessDpiAwareness(1)
         ventana = tk.Tk()
     except Exception as error:  # sin pantalla, o Python sin ventanas
-        sys.exit(f"No puedo abrir la ventana para pedir la clave ({type(error).__name__}). Usa el plan B de AGENTS.md: el archivo .env")
+        sys.exit(f"No puedo abrir la ventana para pedir la clave ({type(error).__name__}). Pon la clave en el archivo .env")
     respuesta = []
 
     def acepta(_evento=None):

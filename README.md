@@ -20,14 +20,24 @@ No hace falta instalar nada antes: la IA instala lo necesario.
 
    > Lee AGENTS.md y crea mi vídeo del año con mis recorridos de Garmin. El vídeo en el que salgo corriendo está en esta carpeta. No soy técnico: hazlo tú todo y guíame paso a paso.
 
-4. Se abrirá una ventana para la clave de Garmin: pulsa el botón, crea la clave en la página de Garmin, **pégala en la ventana** y pulsa Guardar.
+4. Pon tu clave de Garmin de una de las dos maneras de abajo. Lo más fácil: se abre una ventana, la pegas y pulsas Guardar.
 5. Espera. Tu vídeo estará en la carpeta `videos`, con el nombre `final.mp4`. Míralo y pide cambios: «ponlo en azul».
 
 ## Tu clave de Garmin
-- **Nunca la pegues en el chat.** Va solo en la ventana, que la guarda en el almacén de contraseñas de tu ordenador (Administrador de credenciales en Windows, Llavero en Mac).
-- **Solo se pide una vez.** Otros proyectos de Automatrillo podrán usarla sin volver a pedírtela.
-- **Ponle caducidad** al crearla. Cuando caduque, la ventana saldrá otra vez.
-- **Para borrarla,** dile a la IA «olvida mi clave de Garmin» y elimínala también en [la página de Garmin](https://connect.garmin.com/app/settings/personalApiToken).
+Se crea en [la página de Garmin](https://connect.garmin.com/app/settings/personalApiToken). Elige cómo ponerla:
+
+| | A. Ventana (recomendada) | B. Archivo `.env` |
+|---|---|---|
+| **Qué haces** | La pegas en la ventana que se abre sola | La pegas en `.env`, detrás de `GARMIN_API_KEY=`, y guardas |
+| **Dónde queda** | En el almacén de contraseñas de tu ordenador | Escrita sin cifrar en esta carpeta |
+| **Otros proyectos de Automatrillo** | La encuentran solos | Hay que volver a ponerla |
+
+- **Nunca la pegues en el chat**, elijas la que elijas.
+- **Ponle caducidad** al crearla.
+- **En Mac,** la ventana puede ir seguida de un aviso: `python` quiere usar el Llavero. Es normal: pon la contraseña de tu Mac y pulsa «Permitir siempre».
+- **En Mac no se ve el archivo `.env`:** pulsa `Cmd + Mayús + .` en la carpeta o pide a la IA que lo abra.
+- **Si usas `.env`,** no compartas la carpeta con la clave dentro. Si además usas Git, ejecuta antes `git update-index --skip-worktree .env`.
+- **Para borrarla,** dile a la IA «olvida mi clave de Garmin» y elimínala también en la página de Garmin.
 - Esto evita despistes, pero no es infalible: los programas que ejecutas en tu ordenador, incluida la IA, podrían llegar a leerla. Si sospechas algo, bórrala en Garmin y deja de funcionar al momento.
 
 ## Tu privacidad
