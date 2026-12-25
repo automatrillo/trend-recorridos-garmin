@@ -1,0 +1,18 @@
+# Tu clave y tus datos: nunca se suben
+.env
+.env.*
+!.env.example
+datos/
+clips/
+videos/
+ajustes.json
+*.mp4
+*.mov
+*.MP4
+*.MOV
+
+# Se crean solos
+.venv/
+modelos/
+tmp/
+__pycache__/

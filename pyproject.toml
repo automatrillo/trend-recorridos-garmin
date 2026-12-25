@@ -1,0 +1,9 @@
+[project]
+name = "trend-recorridos-garmin"
+version = "1.0.0"
+description = "Tu año corriendo en un vídeo, con los recorridos de tu Garmin"
+requires-python = ">=3.12,<3.14"
+dependencies = ["fitparse", "imageio-ffmpeg", "numpy", "onnxruntime", "opencv-python-headless", "pillow"]
+
+[tool.uv]
+package = false
