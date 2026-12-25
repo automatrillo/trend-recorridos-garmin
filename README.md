@@ -20,12 +20,13 @@ No hace falta instalar nada antes: la IA instala lo necesario.
 
    > Lee AGENTS.md y crea mi vídeo del año con mis recorridos de Garmin. El vídeo en el que salgo corriendo está en esta carpeta. No soy técnico: hazlo tú todo y guíame paso a paso.
 
-4. Cuando te lo pida, crea tu clave en [Garmin Connect](https://connect.garmin.com/app/settings/personalApiToken) y **pégala en el archivo `.env` que te abrirá**.
+4. Cuando te lo pida, crea tu clave en [Garmin Connect](https://connect.garmin.com/app/settings/personalApiToken) y **pégala en el archivo `.env`**, detrás de `GARMIN_API_KEY=`. Ya está en la carpeta y la IA te lo abrirá. Guarda y dile «listo».
 5. Espera, mira el vídeo y pídele cambios: «ponlo en azul».
 
 ## Tu clave de Garmin
 - **Nunca la pegues en el chat**, ni la enseñes a nadie. Va solo en `.env`, que se queda en tu ordenador.
 - La IA tiene instrucciones de no abrir ese archivo, pero ninguna instrucción es una garantía total. Elige una duración corta y borra la clave al terminar.
+- **Si usas Git o haces un fork:** antes de pegar la clave, ejecuta `git update-index --skip-worktree .env` para no subirla por error.
 - Si crees que alguien la ha visto, bórrala en la misma página y crea otra.
 
 ## Tu privacidad

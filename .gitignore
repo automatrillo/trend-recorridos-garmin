@@ -1,7 +1,6 @@
 # Tu clave y tus datos: nunca se suben
 .env
 .env.*
-!.env.example
 datos/
 clips/
 videos/
