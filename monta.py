@@ -26,7 +26,7 @@ def esparce(formas, semilla=4, zonas=None):
     """Coloca cada recorrido al azar, con tamaños distintos y sin que se toquen (contando sus km). Devuelve [(x, y, c)]."""
     zonas = zonas or [(20, 30, W - 20, 240), (20, 765, 270, 1810), (650, 765, W - 20, 1810)]  # arriba y a los lados; el centro es de la persona
     pesos = [(x1 - x0) * (y1 - y0) for x0, y0, x1, y1 in zonas]
-    for base in range(190, 40, -4):
+    for base in range(190, 12, -4):
         az = random.Random(semilla); puestos, sal = [], {}
         orden = sorted(range(len(formas)), key=lambda i: -formas[i][1] * formas[i][0]); tam = {i: base * az.uniform(.72, 1.35) for i in orden}
         for i in orden:
@@ -78,7 +78,6 @@ def cuadro(i):
     luz = cv2.GaussianBlur(bg.mean(2), (0, 0), 1.2) / 255
     im = bg * (.55 + .27 * suave((t - VUELA) / 1.2))  # más oscuro mientras hay líneas, para que se lean
     # Número: detrás de las ramas (donde el fondo es oscuro, el número también) y llenándose con los km
-    av = suave((t - .25) / (DIBUJA - .25)) if t < DIBUJA else 1
     av = min(1, max(0, (t - .25) / (DIBUJA - .35)))
     golpe = max(0, 1 - abs(t - VUELA - .75) / .35)
     n = num
@@ -98,11 +97,11 @@ def cuadro(i):
         p = r["p"]; v = min(1, max(0, (t - VUELA - .25 * (j % 9) / 9) / .5)) ** 2
         if v >= 1: continue
         q = p[:max(2, int(len(p) * suave(u)))]
-        if v: q = q * (1 - v) + np.array([W / 2, (y0 + y1) / 2]) * v + (q - [r["x"], r["y"]]) * 0
-        g = min(6, max(3, round(r["c"] / 24))) + r["top"]
+        if v: q = q * (1 - v) + np.array([W / 2, (y0 + y1) / 2]) * v
+        g = min(6, max(2, round(r["c"] / 24))) + r["top"]
         cv2.polylines(capas[r["top"]], [np.int32(q * 16)], False, 255, g, cv2.LINE_AA, 4)
         if u < 1: cv2.circle(puntas, tuple(np.int32(q[-1] * 16).tolist()), 7 * 16, 255, -1, cv2.LINE_AA, 4)
-        if u > .6 and not v: et[r["top"]].append((r["km"], r["x"], r["ty"], F(r["c"]), "mm"))
+        if u > .6 and not v and r["c"] >= 34: et[r["top"]].append((r["km"], r["x"], r["ty"], F(r["c"]), "mm"))
     todo = cv2.max(capas[False], capas[True]); sombra(im, todo, .75, 9)
     pinta(im, capas[False], G["k"]["linea"]); pinta(im, capas[True], AMARILLO); pinta(im, puntas, BLANCO)
     for k, c in ((False, BLANCO), (True, AMARILLO)):

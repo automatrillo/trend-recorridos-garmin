@@ -8,7 +8,7 @@ sin coordenadas. Los archivos originales no se guardan. La clave se lee del arch
 """
 import io, json, math, os, pathlib, sys, zipfile
 from concurrent.futures import ThreadPoolExecutor
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -23,7 +23,11 @@ def pide(ruta, cab, metodo="GET"):
         with urlopen(Request(BASE + ruta, method=metodo, headers=cab), timeout=60) as r:
             return r.read()
     except HTTPError as e:
+        if e.code == 404 and ruta.endswith("/token"):
+            sys.exit("Esa clave ya no existe en Garmin: crea otra y pégala en .env")
         sys.exit(f"Garmin responde {e.code} en {ruta.split('?')[0]}" + (" (¿clave caducada?)" if e.code in (401, 403) else ""))
+    except (URLError, TimeoutError):
+        sys.exit("No consigo conectar con Garmin. Comprueba internet y vuelve a probar.")
 
 
 def lee_clave():
@@ -73,6 +77,8 @@ def forma(puntos):
 
 def main():
     from fitparse import FitFile
+    if len(sys.argv) < 3:
+        sys.exit(__doc__)
     ini, fin = sys.argv[1:3]
     todo = "todo" in sys.argv[3:]
     cab = {"Authorization": "Bearer " + token(), "Accept": "application/json"}

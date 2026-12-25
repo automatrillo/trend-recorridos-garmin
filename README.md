@@ -30,13 +30,21 @@ No hace falta instalar nada antes: la IA instala lo necesario.
 - Si crees que alguien la ha visto, bórrala en la misma página y crea otra.
 
 ## Tu privacidad
-Los recorridos se descargan de Garmin a tu ordenador. Se quitan los primeros y los últimos 200 metros de cada uno (menos en los muy cortos) y solo se guarda el dibujo de la línea, sin coordenadas. Tu vídeo se procesa en tu ordenador, aunque la IA puede mirar algunos fotogramas para revisar el resultado.
+Los recorridos se descargan de Garmin a tu ordenador. Se quitan los primeros y los últimos 200 metros de cada uno (menos en los muy cortos) y solo se guarda el dibujo de la línea, sin coordenadas. **Ojo al publicarlo:** aunque no haya mapa, quien conozca tu zona podría reconocer la forma de un recorrido. Si una carrera pasa por tu casa a mitad de camino, ese tramo no se recorta.
+
+Tu vídeo se procesa en tu ordenador, aunque la IA puede mirar algunos fotogramas para revisar el resultado.
 
 ## Si algo falla
 - **Error 401 o 403:** la clave ha caducado o está mal copiada. Crea otra.
 - **Falta un recorrido:** en cinta o en pista cubierta no hay GPS.
 - **La silueta sale mal:** prueba con más luz y ropa que contraste con el fondo.
 - **Otra cosa:** pega el error en el chat y dile «arréglalo».
+
+## Antes de que preguntes
+- **Está hecho con ayuda de IA**, y se nota: es un proyecto pequeño para un trend, no un programa profesional.
+- **Probado en Windows.** En Mac y Linux debería funcionar, pero no lo hemos probado.
+- **Con más de unas 200 carreras**, los recorridos salen muy pequeños y algunos sin sus kilómetros.
+- ¿Ves un fallo o una mejora? Abre un *issue*: se agradece.
 
 ## Créditos y licencias
 - La idea viene de un trend de Instagram: [@emil.enache](https://www.instagram.com/reel/DhWFslGp_GM/), que cita a @kalanasw.

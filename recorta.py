@@ -26,7 +26,10 @@ def modelo():
 def main():
     if len(sys.argv) < 2: sys.exit(__doc__)
     clip = pathlib.Path(sys.argv[1]); desde = float(sys.argv[2]) if len(sys.argv) > 2 else 0
-    v = cv2.VideoCapture(str(clip)); dura = v.get(cv2.CAP_PROP_FRAME_COUNT) / (v.get(cv2.CAP_PROP_FPS) or 30) - desde; v.release()
+    if not clip.is_file(): sys.exit(f"No encuentro el vídeo {clip}")
+    v = cv2.VideoCapture(str(clip))
+    if not v.isOpened(): sys.exit(f"No puedo abrir {clip}: puede estar dañado o en un formato raro.")
+    dura = v.get(cv2.CAP_PROP_FRAME_COUNT) / (v.get(cv2.CAP_PROP_FPS) or 30) - desde; v.release()
     if dura < 5: sys.exit(f"Quedan {max(0, dura):.1f} s de vídeo y hacen falta al menos 5 (mejor, de 8 a 15).")
     corte = min(5.4, dura * .72); lento = max(2, (TOTAL - corte) / (dura - corte))
     s = modelo(); dst = AQUI / "tmp" / clip.stem; shutil.rmtree(dst, ignore_errors=True); dst.mkdir(parents=True)
