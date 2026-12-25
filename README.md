@@ -20,14 +20,15 @@ No hace falta instalar nada antes: la IA instala lo necesario.
 
    > Lee AGENTS.md y crea mi vídeo del año con mis recorridos de Garmin. El vídeo en el que salgo corriendo está en esta carpeta. No soy técnico: hazlo tú todo y guíame paso a paso.
 
-4. Cuando te lo pida, crea tu clave en [Garmin Connect](https://connect.garmin.com/app/settings/personalApiToken) y **pégala en el archivo `.env`**, detrás de `GARMIN_API_KEY=`. Ya está en la carpeta y la IA te lo abrirá. Guarda y dile «listo».
+4. Se abrirá una ventana para la clave de Garmin: pulsa el botón, crea la clave en la página de Garmin, **pégala en la ventana** y pulsa Guardar.
 5. Espera. Tu vídeo estará en la carpeta `videos`, con el nombre `final.mp4`. Míralo y pide cambios: «ponlo en azul».
 
 ## Tu clave de Garmin
-- **Nunca la pegues en el chat**, ni la enseñes a nadie. Va solo en `.env`, que se queda en tu ordenador.
-- La IA tiene instrucciones de no abrir ese archivo, pero ninguna instrucción es una garantía total. Elige una duración corta y borra la clave al terminar.
-- **Si usas Git o haces un fork:** antes de pegar la clave, ejecuta `git update-index --skip-worktree .env` para no subirla por error.
-- Si crees que alguien la ha visto, bórrala en la misma página y crea otra.
+- **Nunca la pegues en el chat.** Va solo en la ventana, que la guarda en el almacén de contraseñas de tu ordenador (Administrador de credenciales en Windows, Llavero en Mac).
+- **Solo se pide una vez.** Otros proyectos de Automatrillo podrán usarla sin volver a pedírtela.
+- **Ponle caducidad** al crearla. Cuando caduque, la ventana saldrá otra vez.
+- **Para borrarla,** dile a la IA «olvida mi clave de Garmin» y elimínala también en [la página de Garmin](https://connect.garmin.com/app/settings/personalApiToken).
+- Esto evita despistes, pero no es infalible: los programas que ejecutas en tu ordenador, incluida la IA, podrían llegar a leerla. Si sospechas algo, bórrala en Garmin y deja de funcionar al momento.
 
 ## Tu privacidad
 Los recorridos se descargan de Garmin a tu ordenador. Se quitan los primeros y los últimos 200 metros de cada uno (menos en los muy cortos) y solo se guarda el dibujo de la línea, sin coordenadas. **Ojo al publicarlo:** aunque no haya mapa, quien conozca tu zona podría reconocer la forma de un recorrido. Si una carrera pasa por tu casa a mitad de camino, ese tramo no se recorta.

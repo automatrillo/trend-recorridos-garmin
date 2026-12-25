@@ -4,13 +4,15 @@
   uv run garmin_rutas.py 2026-01-01 2026-12-31 todo       # además, el resto de actividades
 
 Privacidad: se quita el principio y el final de cada recorrido y solo se guarda la FORMA de la línea,
-sin coordenadas. Los archivos originales no se guardan. La clave se lee del archivo .env (GARMIN_API_KEY) y nunca se muestra.
+sin coordenadas. Los archivos originales no se guardan. La clave la gestiona clave.py y nunca se muestra.
 """
-import io, json, math, os, pathlib, sys, zipfile
+import io, json, math, pathlib, sys, zipfile
 from concurrent.futures import ThreadPoolExecutor
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
+
+import clave
 
 for s in (sys.stdout, sys.stderr): s.reconfigure(encoding="utf-8")  # que los acentos se vean bien en Windows
 BASE = "https://personal.connectapi.garmin.com"
@@ -18,39 +20,47 @@ RECORTE = 200  # metros que se quitan en cada extremo
 AQUI = pathlib.Path(__file__).parent
 
 
-def pide(ruta, cab, metodo="GET"):
+def pide(ruta, cab, metodo="GET", no_vale=()):
     try:
         with urlopen(Request(BASE + ruta, method=metodo, headers=cab), timeout=60) as r:
             return r.read()
     except HTTPError as e:
-        if e.code == 404 and ruta.endswith("/token"):
-            sys.exit("Esa clave ya no existe en Garmin: crea otra y pégala en .env")
+        if e.code in no_vale:
+            return None
         sys.exit(f"Garmin responde {e.code} en {ruta.split('?')[0]}" + (" (¿clave caducada?)" if e.code in (401, 403) else ""))
     except (URLError, TimeoutError):
         sys.exit("No consigo conectar con Garmin. Comprueba internet y vuelve a probar.")
 
 
-def lee_clave():
-    for nombre in (".env", ".env.txt"):  # el Bloc de notas a veces añade .txt
-        p = AQUI / nombre
-        if p.exists():
-            for l in p.read_text(encoding="utf-8-sig").splitlines():
-                k, _, v = l.partition("=")
-                if k.strip() == "GARMIN_API_KEY" and v.strip().strip("\"'"):
-                    return v.strip().strip("\"'")
-    return os.environ.get("GARMIN_API_KEY")
-
-
-def token():
-    clave = lee_clave()
-    if not clave:
-        sys.exit("Falta la clave: pégala en el archivo .env, detrás de GARMIN_API_KEY=")
-    t = pide("/personalapitoken-service/personal-api/personal-api-key/token", {"Authorization": "ApiKey " + clave, "Accept": "*/*"}, "POST").decode()
+def canjea(clave_garmin):
+    """Cambia la clave por un permiso temporal. Devuelve None si Garmin no la acepta."""
+    t = pide("/personalapitoken-service/personal-api/personal-api-key/token", {"Authorization": "ApiKey " + clave_garmin, "Accept": "*/*"}, "POST", no_vale=(401, 403, 404))
+    if t is None:
+        return None
+    t = t.decode()
     try:
         d = json.loads(t)
         return next(d[k] for k in ("access_token", "accessToken", "token", "bearerToken") if k in d)
     except (ValueError, TypeError, StopIteration):
         return t.strip().strip('"')
+
+
+def token():
+    if escrita := clave.del_archivo():
+        return canjea(escrita) or sys.exit("Garmin no acepta la clave del archivo .env: puede estar caducada, borrada o mal copiada.")
+    guardada = clave.guardada()
+    if guardada and (t := canjea(guardada)):
+        return t
+    aviso = "La clave que tenías guardada ha caducado o ya no existe. Crea otra." if guardada else ""
+    while True:
+        print("Abro una ventana para que pegues tu clave de Garmin. Si no la ves, mira detrás de las demás.", flush=True)
+        nueva = clave.pregunta(aviso)
+        if not nueva:
+            sys.exit("No has puesto la clave. Vuelve a ejecutarme cuando la tengas.")
+        if t := canjea(nueva):
+            clave.guarda(nueva)  # solo si funciona
+            return t
+        aviso = "Garmin no acepta esa clave. Cópiala entera y vuelve a pegarla, o crea otra."
 
 
 def forma(puntos):
