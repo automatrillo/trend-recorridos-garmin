@@ -11,6 +11,11 @@ Tu trabajo: crear **un solo vídeo**, el de los recorridos de Garmin de la perso
 - Si la persona la pega en el chat, dile que la borre en Garmin y cree otra.
 - Usa solo `garmin_rutas.py`: nada de programas que pidan el usuario y la contraseña de Garmin.
 
+## Dónde trabajar
+- Si la carpeta del proyecto ya está abierta, trabaja en ella.
+- Si solo te han pasado el enlace de GitHub, descárgalo en una carpeta fácil de encontrar: `trend-recorridos-garmin`, en el Escritorio de la persona. Nunca en una carpeta temporal u oculta. Si no tienes permiso para escribir ahí, pídelo. Dile dónde está **antes de seguir** y ábresela (Windows: `explorer`; Mac: `open`).
+- Al terminar, dile la ruta completa del vídeo y abre la carpeta `videos/`.
+
 ## Pasos
 1. **Prepara el ordenador.** Solo hace falta `uv` (instala Python y todo lo demás; no hacen falta ffmpeg ni Node.js). Si no está, instálalo con el método oficial: https://docs.astral.sh/uv/getting-started/installation/. Después, `uv sync`. Si justo tras instalarlo no se encuentra, usa su ruta completa (`~/.local/bin/uv`).
 2. **Pregunta de una vez:** ¿qué año?, ¿naranja o azul?, ¿quiere contar al final otro entreno sin recorrido (por ejemplo, los HIIT como «Hyrox»)?, ¿dónde está su vídeo?

@@ -16,12 +16,12 @@ No hace falta instalar nada antes: la IA instala lo necesario.
 ## Cómo se hace
 1. En esta página, pulsa **Code → Download ZIP** y descomprímelo.
 2. Mete tu vídeo en esa carpeta.
-3. Abre la carpeta con Codex o Claude Code y pega esto:
+3. En Codex o Claude Code, **abre esa carpeta** (no pegues solo el enlace de GitHub: luego cuesta encontrar los archivos) y escribe esto:
 
    > Lee AGENTS.md y crea mi vídeo del año con mis recorridos de Garmin. El vídeo en el que salgo corriendo está en esta carpeta. No soy técnico: hazlo tú todo y guíame paso a paso.
 
 4. Cuando te lo pida, crea tu clave en [Garmin Connect](https://connect.garmin.com/app/settings/personalApiToken) y **pégala en el archivo `.env`**, detrás de `GARMIN_API_KEY=`. Ya está en la carpeta y la IA te lo abrirá. Guarda y dile «listo».
-5. Espera, mira el vídeo y pídele cambios: «ponlo en azul».
+5. Espera. Tu vídeo estará en la carpeta `videos`, con el nombre `final.mp4`. Míralo y pide cambios: «ponlo en azul».
 
 ## Tu clave de Garmin
 - **Nunca la pegues en el chat**, ni la enseñes a nadie. Va solo en `.env`, que se queda en tu ordenador.
