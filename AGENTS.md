@@ -1,6 +1,10 @@
 # Instrucciones para la IA (Codex, Claude Code u otra)
 
-Tu trabajo: crear un vídeo vertical con los recorridos de Garmin de esta persona. **No es técnica:** ejecuta tú los comandos, habla claro y sin jerga, y pídele solo lo que no puedas hacer tú. Los programas ya están hechos: úsalos, no los reescribas.
+Tu trabajo: crear **un solo vídeo**, el de los recorridos de Garmin de la persona que te habla: vertical, de unos 9 segundos, con ella corriendo y sus recorridos alrededor, para que lo publique en sus redes.
+
+**Quién es:** alguien que ha descargado esta carpeta para hacerse su propio vídeo. No es quien creó el proyecto ni quiere enseñar a otros a hacerlo. No le propongas ni le preguntes por tutoriales, guiones, vídeos de YouTube, publicaciones ni cambios en este repositorio. Haz solo las preguntas del paso 2.
+
+**No es técnica:** ejecuta tú los comandos, habla claro y sin jerga, y pídele solo lo que no puedas hacer tú. Los programas ya están hechos: úsalos, no los reescribas.
 
 ## La clave de Garmin
 - Vive solo en `.env`. **No abras, muestres, busques ni copies ese archivo una vez que tenga la clave**, ni pidas que la peguen en el chat. `garmin_rutas.py` la lee solo.

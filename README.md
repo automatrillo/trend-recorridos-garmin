@@ -2,6 +2,8 @@
 
 El trend de Strava con todos tus recorridos del año alrededor, **con los datos de tu Garmin y sin pagar Strava**. Lo monta una IA en tu ordenador: tú no programas nada.
 
+Esta carpeta es para que **te hagas tu propio vídeo**: dura unos 9 segundos y sales tú, con tus kilómetros y tus recorridos, listo para Instagram o TikTok.
+
 Hecho por [Automatrillo](https://automatrillo.com).
 
 ## Qué necesitas
@@ -16,13 +18,13 @@ No hace falta instalar nada antes: la IA instala lo necesario.
 2. Mete tu vídeo en esa carpeta.
 3. Abre la carpeta con Codex o Claude Code y pega esto:
 
-   > Lee AGENTS.md y hazme el vídeo con mis recorridos de Garmin. Mi vídeo está en esta carpeta. No soy técnico: hazlo tú todo y guíame paso a paso.
+   > Lee AGENTS.md y crea mi vídeo del año con mis recorridos de Garmin. El vídeo en el que salgo corriendo está en esta carpeta. No soy técnico: hazlo tú todo y guíame paso a paso.
 
 4. Cuando te lo pida, crea tu clave en [Garmin Connect](https://connect.garmin.com/app/settings/personalApiToken) y **pégala en el archivo `.env` que te abrirá**.
 5. Espera, mira el vídeo y pídele cambios: «ponlo en azul».
 
 ## Tu clave de Garmin
-- **Nunca la pegues en el chat**, ni la enseñes si grabas la pantalla. Va solo en `.env`, que se queda en tu ordenador.
+- **Nunca la pegues en el chat**, ni la enseñes a nadie. Va solo en `.env`, que se queda en tu ordenador.
 - La IA tiene instrucciones de no abrir ese archivo, pero ninguna instrucción es una garantía total. Elige una duración corta y borra la clave al terminar.
 - Si crees que alguien la ha visto, bórrala en la misma página y crea otra.
 
